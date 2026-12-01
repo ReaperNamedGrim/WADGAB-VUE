@@ -120,6 +120,7 @@ export default {
 .signup-card {
   display: flex;
   flex-direction: column;
+  align-self: center;
   gap: 18px;
   width: 100%;
   max-width: 440px;
