@@ -28,14 +28,25 @@ const initSql = `
 
     CREATE TABLE IF NOT EXISTS content.post_likes (
         user_id INTEGER NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-        post_id INTEGER NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+        post_id INTEGER NOT NULL REFERENCES content.posts(id) ON DELETE CASCADE,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         PRIMARY KEY (user_id, post_id)
     );
 `;
 
-pool.query(initSql)
-    .then(() => console.log('Database is ready.'))
-    .catch((err) => console.error('DB initialization failed: ' + err.message));
+async function initDatabase() {
+    const client = await pool.connect()
+    try {
+        await client.query(initSql)
+        console.log('Tables are ready')
+    } catch (err) {
+        console.error('DB init failed: ' + err.message)
+        throw err
+    } finally {
+        client.release()
+    }
+}
+
+initDatabase()
 
 module.exports = { pool };
