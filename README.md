@@ -20,5 +20,5 @@ npm run build
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+### Production setup
+For the backend cookies to work as expected, in backend .env ```NODE_ENV=production``` needs to be added (backend/routes/auth)
