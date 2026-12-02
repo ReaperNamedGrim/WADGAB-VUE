@@ -47,6 +47,6 @@ async function initDatabase() {
     }
 }
 
-initDatabase()
+const ready = initDatabase()
 
-module.exports = { pool };
+module.exports = { pool, ready };
