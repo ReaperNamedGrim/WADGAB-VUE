@@ -39,11 +39,13 @@
     </div>
 
     <button class="signup-card__button" type="submit">Signup</button>
+    <p v-if="serverError" class="signup-card__error">{{ serverError }}</p>
   </form>
 </template>
 
 <script>
-import FormField from "./FormField.vue";
+import FormField from "./FormField.vue"
+import auth from "@/auth";
 
 const UPPERCASE_RE = /\p{Lu}/u;
 const LOWERCASE_RE = /\p{Ll}/u;
@@ -69,6 +71,7 @@ export default {
     return {
       email: "",
       password: "",
+      serverError: "",
     };
   },
   computed: {
@@ -104,13 +107,19 @@ export default {
     },
   },
   methods: {
-    handleSubmit() {
+    async handleSubmit() {
       if (!this.email.trim() || this.hasPasswordErrors) {
         return;
       }
 
-      // this.$store.commit('setUserEmail', this.email.trim());
-      this.$router.push('/');
+      this.serverError = ""
+
+      try {
+        await auth.signup(this.email.trim(), this.password)
+        this.$router.push('/')
+      } catch (err) {
+        this.serverError = err.message
+      }
     },
   },
 };
@@ -120,6 +129,7 @@ export default {
 .signup-card {
   display: flex;
   flex-direction: column;
+  align-self: center;
   gap: 18px;
   width: 100%;
   max-width: 440px;
