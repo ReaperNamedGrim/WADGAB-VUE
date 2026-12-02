@@ -4,15 +4,36 @@
             <span class="header__logo">WADBook</span>
             <div class="header__links">
                 <router-link class="header__link" to="/">Home</router-link>
-                <router-link class="header__link" to="/signup">Signup</router-link>
+                <button v-if="isAuthenticated" class="header__link" @click="handleLogout">Logout</button>
+                <router-link v-else class="header__link" to="/login">Login</router-link>
             </div>
         </nav>
     </header>
 </template>
 
 <script>
+import auth from "@/auth"
+
 export default {
-    name: 'AppHeader'
+    name: 'AppHeader',
+    data() {
+        return {isAuthenticated: false}
+    },
+    watch: {
+        '$route': {
+            immediate: true,
+            async handler() {
+                this.isAuthenticated = await auth.authenticated()
+            }
+        }
+    },
+    methods: {
+        async handleLogout() {
+            await auth.logout()
+            this.authenticated = false
+            this.$router.push('/login')
+        }
+    }
 }
 </script>
 
@@ -57,6 +78,7 @@ export default {
     align-items: center;
     min-height: 44px;
     padding: 0 14px;
+    background-color: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
     font-size: 14px;
@@ -64,6 +86,7 @@ export default {
     color: var(--color-text-soft);
     text-decoration: none;
     transition: color 200ms ease-in-out, background-color 200ms ease-in-out;
+    cursor: pointer;
 }
 
 .header__link:hover {
