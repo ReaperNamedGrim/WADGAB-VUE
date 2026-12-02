@@ -30,7 +30,7 @@ export default {
     methods: {
         async handleLogout() {
             await auth.logout()
-            this.authenticated = false
+            this.isAuthenticated = false
             this.$router.push('/login')
         }
     }
