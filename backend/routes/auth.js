@@ -76,7 +76,7 @@ router.get('/authenticate', (req, res) => {
     }
 })
 
-router.get('/logout', (res) => {
+router.get('/logout', (_, res) => {
     res.clearCookie('jwt', COOKIE_OPTIONS)
     res.json({ message: "Logged out" })
 })
