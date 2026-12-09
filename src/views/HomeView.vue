@@ -7,13 +7,31 @@
         :post-id="post.id"
       />
 
-      <button
-        type="button"
-        class="home__reset-btn"
-        @click="resetLikes"
-      >
-        Reset likes
-      </button>
+      <div class="home__actions">
+        <button
+          type="button"
+          class="home__reset-btn"
+          @click="resetLikes"
+        >
+          Reset likes
+        </button>
+
+        <button
+          type="button"
+          class="home__add-btn"
+          @click="$router.push('/add-post')"
+        >
+          Add post
+        </button>
+
+        <button
+          type="button"
+          class="home__delete-all-btn"
+          @click="deleteAllPosts"
+        >
+          Delete all
+        </button>
+      </div>
     </div>
   </section>
 </template>
@@ -33,9 +51,23 @@ export default {
       );
     }
   },
+  async mounted() {
+    try {
+      await this.$store.dispatch('fetchPosts');
+    } catch (err) {
+      console.error(err);
+    }
+  },
   methods: {
     resetLikes() {
       this.$store.commit('resetAllLikes');
+    },
+    async deleteAllPosts() {
+      try {
+        await this.$store.dispatch('deleteAllPosts');
+      } catch (err) {
+        console.error(err);
+      }
     }
   }
 };
@@ -63,25 +95,49 @@ export default {
   max-width: 680px;
 }
 
-.home__reset-btn {
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 8px;
+}
+
+.home__add-btn,
+.home__reset-btn,
+.home__delete-all-btn {
   padding: 10px 22px;
-  border: none;
   border-radius: var(--radius-pill);
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
   box-shadow: var(--glass-shadow);
-  transition: background-color 200ms ease-in-out, transform 150ms ease-in-out;
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, transform 150ms ease-in-out;
+}
+
+.home__add-btn,
+.home__reset-btn {
+  border: none;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .home__reset-btn:hover {
   background-color: var(--color-accent-hover);
 }
 
-.home__reset-btn:active {
+.home__delete-all-btn {
+  border: 1px solid var(--color-error-line);
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.home__delete-all-btn:hover {
+  background-color: var(--glass-bg-strong);
+}
+
+.home__reset-btn:active,
+.home__delete-all-btn:active {
   transform: scale(0.98);
 }
 
