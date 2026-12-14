@@ -1,5 +1,9 @@
 <template>
-  <article v-if="post" class="post-card">
+  <article
+    v-if="post"
+    class="post-card"
+    @click="$router.push(`/posts/${post.id}`)"
+  >
     <header class="post-card__header">
       <div class="post-card__author-group">
         <img
@@ -30,7 +34,7 @@
         type="button"
         class="post-card__like-btn"
         :aria-label="`Like post by ${post.author}`"
-        @click="likePost"
+        @click.stop="likePost"
       >
         <img
           :src="`${baseUrl}images/thumb.png`"
@@ -86,6 +90,7 @@ export default {
 
 <style scoped>
 .post-card {
+  cursor: pointer;
   width: 100%;
   background-color: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
@@ -169,7 +174,8 @@ export default {
   background-color: var(--color-accent-tint);
   border: 1px solid var(--color-accent-line);
   cursor: pointer;
-  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, transform 150ms ease-in-out;
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out,
+    transform 150ms ease-in-out;
 }
 
 .post-card__like-btn:hover {
