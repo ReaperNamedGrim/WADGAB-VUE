@@ -31,14 +31,23 @@ export default createStore({
       });
     },
     prependPost(state, row) {
-  state.posts.unshift({
-    id: row.id,
-    author_id: row.author_id,
-    author: row.author || `User ${row.author_id}`,
+      state.posts.unshift({
+        id: row.id,
+        author_id: row.author_id,
+        author: row.author || `User ${row.author_id}`,
     post: row.body ?? row.post ?? '',
     time_created: row.created_at ?? row.time_created ?? new Date().toISOString(),
     likes: Number(row.likes ?? 0)
       });
+    },
+    updatePostInState(state, row) {
+      const existing = state.posts.find((p) => String(p.id) === String(row.id));
+      if (existing) {
+        existing.post = row.body ?? row.post ?? existing.post;
+      }
+    },
+    removePost(state, postId) {
+      state.posts = state.posts.filter((p) => String(p.id) !== String(postId));
     },
   },
   actions: {
@@ -46,14 +55,26 @@ export default createStore({
       const data = await auth.getPosts();
       commit('setPosts', Array.isArray(data) ? data : []);
     },
+    async fetchPostById(_, postId) {
+      return await auth.getPostById(postId);
+    },
     async deleteAllPosts({ commit }) {
       await auth.deleteAllPosts();
       commit('clearPosts');
     },
     async addPost({ commit }, body) {
-  const created = await auth.createPost(body);
+      const created = await auth.createPost(body);
   commit('prependPost', created);
-  return created;
-    }
-  }
+      return created;
+    },
+    async updatePost({ commit }, { id, body }) {
+      const updated = await auth.updatePost(id, body);
+      commit('updatePostInState', updated || { id, body });
+      return updated;
+    },
+    async deletePost({ commit }, postId) {
+      await auth.deletePost(postId);
+      commit('removePost', postId);
+    },
+  },
 });
