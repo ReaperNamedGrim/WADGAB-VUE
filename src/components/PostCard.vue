@@ -33,6 +33,8 @@
       <button
         type="button"
         class="post-card__like-btn"
+        :class="{ 'post-card__like-btn--liked': post.liked }"
+        :aria-pressed="post.liked"
         :aria-label="`Like post by ${post.author}`"
         @click.stop="likePost"
       >
@@ -82,7 +84,7 @@ export default {
   },
   methods: {
     likePost() {
-      this.$store.commit('incrementLikes', this.post.id);
+      this.$store.dispatch('toggleLike', this.post.id).catch((err) => console.error(err));
     }
   }
 };
@@ -176,6 +178,10 @@ export default {
   cursor: pointer;
   transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out,
     transform 150ms ease-in-out;
+}
+
+.post-card__like-btn--liked {
+  background-color: rgb(94 234 212 / 0.6);
 }
 
 .post-card__like-btn:hover {
