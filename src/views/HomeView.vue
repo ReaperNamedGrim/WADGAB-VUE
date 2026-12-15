@@ -10,14 +10,6 @@
       <div class="home__actions">
         <button
           type="button"
-          class="home__reset-btn"
-          @click="resetLikes"
-        >
-          Reset likes
-        </button>
-
-        <button
-          type="button"
           class="home__add-btn"
           @click="$router.push('/add-post')"
         >
@@ -59,9 +51,6 @@ export default {
     }
   },
   methods: {
-    resetLikes() {
-      this.$store.commit('resetAllLikes');
-    },
     async deleteAllPosts() {
       try {
         await this.$store.dispatch('deleteAllPosts');
@@ -104,7 +93,6 @@ export default {
 }
 
 .home__add-btn,
-.home__reset-btn,
 .home__delete-all-btn {
   padding: 10px 22px;
   border-radius: var(--radius-pill);
@@ -115,15 +103,10 @@ export default {
   transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, transform 150ms ease-in-out;
 }
 
-.home__add-btn,
-.home__reset-btn {
+.home__add-btn {
   border: none;
   background-color: var(--color-accent);
   color: var(--color-accent-ink);
-}
-
-.home__reset-btn:hover {
-  background-color: var(--color-accent-hover);
 }
 
 .home__delete-all-btn {
@@ -136,7 +119,6 @@ export default {
   background-color: var(--glass-bg-strong);
 }
 
-.home__reset-btn:active,
 .home__delete-all-btn:active {
   transform: scale(0.98);
 }

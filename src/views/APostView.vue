@@ -14,13 +14,14 @@
             type="text"
             class="post-view__input"
             placeholder="body"
+            :readonly="!isOwner"
             required
           />
         </div>
 
         <p v-if="errorMsg" class="post-view__error">{{ errorMsg }}</p>
 
-        <div class="post-view__actions">
+        <div v-if="isOwner" class="post-view__actions">
           <button type="submit" class="post-view__btn" :disabled="submitting">
             {{ activeAction === "update" ? "Updating..." : "Update" }}
           </button>
@@ -45,6 +46,7 @@ export default {
   data() {
     return {
       body: "",
+      isOwner: false,
       loading: true,
       errorMsg: "",
       submitting: false,
@@ -71,6 +73,7 @@ export default {
           return;
         }
         this.body = post.post ?? post.body ?? "";
+        this.isOwner = post.is_owner;
       } catch (err) {
         this.errorMsg = err.message || "Could not load post.";
       } finally {

@@ -4,6 +4,7 @@
             <span class="header__logo">WADBook</span>
             <div class="header__links">
                 <router-link class="header__link" to="/">Home</router-link>
+                <router-link class="header__link" to="/contact">Contact</router-link>
                 <button v-if="isAuthenticated" class="header__link" @click="handleLogout">Logout</button>
                 <router-link v-else class="header__link" to="/login">Login</router-link>
             </div>

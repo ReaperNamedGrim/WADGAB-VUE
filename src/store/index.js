@@ -13,22 +13,19 @@ export default createStore({
         author: row.author || `User ${row.author_id}`,
         post: row.body ?? row.post ?? '',
         time_created: row.created_at ?? row.time_created,
-        likes: Number(row.likes ?? 0)
+        likes: Number(row.likes ?? 0),
+        liked: Boolean(row.liked)
       }));
     },
     clearPosts(state) {
       state.posts = [];
     },
-    incrementLikes(state, postId) {
-      const post = state.posts.find((p) => p.id === postId);
+    setLike(state, { id, likes, liked }) {
+      const post = state.posts.find((p) => p.id === id);
       if (post) {
-        post.likes += 1;
+        post.likes = likes;
+        post.liked = liked;
       }
-    },
-    resetAllLikes(state) {
-      state.posts.forEach((post) => {
-        post.likes = 0;
-      });
     },
     prependPost(state, row) {
       state.posts.unshift({
@@ -37,7 +34,8 @@ export default createStore({
         author: row.author || `User ${row.author_id}`,
     post: row.body ?? row.post ?? '',
     time_created: row.created_at ?? row.time_created ?? new Date().toISOString(),
-    likes: Number(row.likes ?? 0)
+    likes: Number(row.likes ?? 0),
+    liked: false
       });
     },
     updatePostInState(state, row) {
@@ -71,6 +69,9 @@ export default createStore({
       const updated = await auth.updatePost(id, body);
       commit('updatePostInState', updated || { id, body });
       return updated;
+    },
+    async toggleLike({ commit }, postId) {
+      commit('setLike', await auth.likePost(postId));
     },
     async deletePost({ commit }, postId) {
       await auth.deletePost(postId);

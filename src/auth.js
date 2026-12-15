@@ -83,6 +83,8 @@ const updatePost = (id, body) => put(`/posts/${id}`, { body })
 
 const deletePost = (id) => del(`/posts/${id}`)
 
+const likePost = (id) => post(`/posts/${id}/like`, {})
+
 export default {
   signup,
   login,
@@ -94,4 +96,5 @@ export default {
   createPost,
   updatePost,
   deletePost,
+  likePost,
 }
